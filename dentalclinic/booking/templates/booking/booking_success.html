@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Success | White Smile Dental Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9f5e9 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .success-container {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(19, 146, 59, 0.15);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            border-left: 6px solid #16942d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3dc83f, #16942d, #3dc83f);
+        }
+
+        .success-icon {
+            color: #16942d;
+            font-size: 5rem;
+            margin-bottom: 25px;
+            animation: bounceIn 0.8s ease-out;
+            background: linear-gradient(135deg, #3dc83f, #16942d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #16942d;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .success-message {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .confirmation-details {
+            background: #f6fff8;
+            border: 2px solid #e1ffe8;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .confirmation-details h3 {
+            color: #16942d;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .confirmation-details h3 i {
+            font-size: 1.1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e1ffe8;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #16942d;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 160px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3dc83f, #16942d);
+            color: white;
+            box-shadow: 0 5px 15px rgba(19, 146, 59, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(19, 146, 59, 0.4);
+            background: linear-gradient(135deg, #16942d, #3dc83f);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #16942d;
+            border: 2px solid #16942d;
+        }
+
+        .btn-secondary:hover {
+            background: #f6fff8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(19, 146, 59, 0.2);
+        }
+
+        .emergency-contact {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e1ffe8;
+        }
+
+        .emergency-contact p {
+            color: #627a62;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .emergency-phone {
+            color: #16942d;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .next-steps {
+            background: #fff9e6;
+            border: 1px solid #ffe58f;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .next-steps h4 {
+            color: #d48806;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .next-steps li {
+            margin-bottom: 8px;
+            color: #876800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .next-steps li i {
+            color: #d48806;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-container > *:not(.success-icon) {
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .confirmation-details {
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        .action-buttons {
+            animation: fadeInUp 0.6s ease-out 0.7s both;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .success-message {
+                font-size: 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .success-container {
+                padding: 30px 20px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .success-icon {
+                font-size: 4rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-container">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2>Appointment Booked Successfully!</h2>
+        
+        <p class="success-message">
+            Thank you for choosing White Smile Dental Clinic. Your appointment request has been received and our team will contact you within 24 hours to confirm the details.
+        </p>
+
+        <div class="confirmation-details">
+            <h3><i class="fas fa-clipboard-check"></i> Appointment Summary</h3>
+            <div class="detail-item">
+                <span class="detail-label">Reference ID:</span>
+                <span class="detail-value">WS#2024A5876</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value" style="color: #d48806;">Pending Confirmation</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Expected Response:</span>
+                <span class="detail-value">Within 24 hours</span>
+            </div>
+        </div>
+
+        <div class="next-steps">
+            <h4><i class="fas fa-list-alt"></i> What Happens Next?</h4>
+            <ul>
+                <li><i class="fas fa-phone"></i> Our team will call you to confirm your appointment</li>
+                <li><i class="fas fa-envelope"></i> You'll receive a confirmation email with all details</li>
+                <li><i class="fas fa-calendar-alt"></i> Reminder sent 24 hours before your appointment</li>
+            </ul>
+        </div>
+
+        <div class="redirect-note">
+            Redirecting to homepage in <span class="countdown" id="countdown">5</span> seconds...
+        </div>
+
+        <div class="emergency-contact">
+            <p>For dental emergencies or urgent inquiries:</p>
+            <a href="tel:+1-800-DENTIST" class="emergency-phone">
+                <i class="fas fa-phone-alt"></i>
+                +91-8788234312-DENTIST
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Countdown and redirect
+            let seconds = 5;
+            const countdownEl = document.getElementById('countdown');
+            const interval = setInterval(() => {
+                seconds--;
+                countdownEl.textContent = seconds;
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    window.location.href = '/'; // redirect to homepage
+                }
+            }, 1000);
+
+            // Add confetti effect on load (simple version)
+            setTimeout(() => {
+                const icons = ['🦷', '⭐', '👍', '💫'];
+                const container = document.querySelector('.success-container');
+                
+                for (let i = 0; i < 8; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.textContent = icons[Math.floor(Math.random() * icons.length)];
+                    confetti.style.position = 'absolute';
+                    confetti.style.fontSize = '1.5rem';
+                    confetti.style.opacity = '0';
+                    confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s ease-out ${Math.random() * 0.5}s forwards`;
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-30px';
+                    container.appendChild(confetti);
+                }
+            }, 1000);
+        });
+
+        // Add confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% {
+                    opacity: 1;
+                    transform: translateY(0) rotate(0deg);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(400px) rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

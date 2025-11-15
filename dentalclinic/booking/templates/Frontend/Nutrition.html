@@ -1,0 +1,838 @@
+{% extends "Frontend/Header.html" %}
+{% block content %}
+<div class="dental-nutrition-page">
+  <!-- Spacer to separate from header -->
+  <div class="page-spacer"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <h1>Foods That Promote Healthy Teeth</h1>
+      <p>Discover which foods strengthen your teeth and improve oral health naturally</p>
+      <div class="header-badge">Nutrition for a Brighter Smile</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Introduction -->
+    <section class="section">
+      <h2 class="section-title">Nutrition for Dental Health</h2>
+      <p class="intro">
+        What you eat plays a crucial role in your oral health. The right foods can strengthen tooth enamel, 
+        fight bacteria, and promote healthy gums, while the wrong ones can lead to decay and other dental problems. 
+        A balanced diet rich in specific nutrients is your first line of defense against dental issues.
+      </p>
+    </section>
+
+    <!-- Tooth-Friendly Foods -->
+    <section class="section">
+      <h2 class="section-title">Tooth-Friendly Foods</h2>
+      <div class="categories-container">
+        <!-- Calcium-Rich Foods -->
+        <div class="category-card">
+          <div class="category-image" style="background-image: url('https://as2.ftcdn.net/v2/jpg/10/34/68/25/1000_F_1034682593_wazlEIfgXllIuxZNx5UYyWHDy41OOGen.jpg')">
+            <div class="category-icon">
+              <i class="fas fa-cheese"></i>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>Calcium-Rich Foods</h3>
+            <p>Calcium strengthens tooth enamel and supports jaw bone health, preventing tooth loss and decay.</p>
+            <ul class="food-list">
+              <li><i class="fas fa-check"></i> Dairy products (milk, cheese, yogurt)</li>
+              <li><i class="fas fa-check"></i> Leafy greens (kale, spinach)</li>
+              <li><i class="fas fa-check"></i> Almonds and Brazil nuts</li>
+              <li><i class="fas fa-check"></i> Fortified tofu and soy milk</li>
+              <li><i class="fas fa-check"></i> Sardines and canned salmon</li>
+            </ul>
+            <p class="benefit-tag">Strengthens enamel and bones</p>
+          </div>
+        </div>
+
+        <!-- Phosphorus Sources -->
+        <div class="category-card">
+          <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+            <div class="category-icon">
+              <i class="fas fa-fish"></i>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>Phosphorus Sources</h3>
+            <p>Phosphorus works with calcium to build strong teeth and bones, helping to rebuild tooth enamel.</p>
+            <ul class="food-list">
+              <li><i class="fas fa-check"></i> Fish (salmon, tuna, cod)</li>
+              <li><i class="fas fa-check"></i> Lean meats (beef, pork, chicken)</li>
+              <li><i class="fas fa-check"></i> Eggs</li>
+              <li><i class="fas fa-check"></i> Nuts and seeds</li>
+              <li><i class="fas fa-check"></i> Lentils and beans</li>
+            </ul>
+            <p class="benefit-tag">Rebuilds tooth enamel</p>
+          </div>
+        </div>
+
+        <!-- Vitamin C Foods -->
+        <div class="category-card">
+          <div class="category-image" style="background-image: url('https://images.ctfassets.net/jbquigiuzvay/1HZoAo67wwcWK0moTQYfff/fd5c4d0375da49862345c7713c07c39d/Vitamin_C_foods.webp')">
+            <div class="category-icon">
+              <i class="fas fa-apple-alt"></i>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>Vitamin C Foods</h3>
+            <p>Vitamin C strengthens gums and soft tissue in the mouth, preventing gum disease and bleeding.</p>
+            <ul class="food-list">
+              <li><i class="fas fa-check"></i> Citrus fruits (oranges, grapefruit)</li>
+              <li><i class="fas fa-check"></i> Bell peppers (all colors)</li>
+              <li><i class="fas fa-check"></i> Broccoli and cauliflower</li>
+              <li><i class="fas fa-check"></i> Strawberries and kiwi</li>
+              <li><i class="fas fa-check"></i> Tomatoes</li>
+            </ul>
+            <p class="benefit-tag">Prevents gum disease</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="categories-container">
+        <!-- Crunchy Fruits & Vegetables -->
+        <div class="category-card">
+          <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+            <div class="category-icon">
+              <i class="fas fa-carrot"></i>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>Crunchy Fruits & Vegetables</h3>
+            <p>These foods naturally clean teeth and stimulate saliva production, acting as nature's toothbrush.</p>
+            <ul class="food-list">
+              <li><i class="fas fa-check"></i> Apples and pears</li>
+              <li><i class="fas fa-check"></i> Carrots and celery</li>
+              <li><i class="fas fa-check"></i> Cucumbers</li>
+              <li><i class="fas fa-check"></i> Bell peppers</li>
+              <li><i class="fas fa-check"></i> Raw broccoli</li>
+            </ul>
+            <p class="benefit-tag">Natural toothbrush effect</p>
+          </div>
+        </div>
+
+        <!-- Water-Rich Foods -->
+        <div class="category-card">
+          <div class="category-image" style="background-image: url('https://images.thequint.com/thequint/2023-04/7aa0e174-ce18-4650-8779-6e944e1059e7/vegetables_in_a_colander_under_running_water_jpg_s_1024x1024_w_is_k_20_c_fofVrsC57btlch5V4e35C8T4vPR.jpg')">
+            <div class="category-icon">
+              <i class="fas fa-tint"></i>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>Water-Rich Foods</h3>
+            <p>These foods help rinse away food particles and bacteria while promoting healthy saliva flow.</p>
+            <ul class="food-list">
+              <li><i class="fas fa-check"></i> Cucumbers</li>
+              <li><i class="fas fa-check"></i> Celery</li>
+              <li><i class="fas fa-check"></i> Watermelon</li>
+              <li><i class="fas fa-check"></i> Oranges</li>
+              <li><i class="fas fa-check"></i> Strawberries</li>
+            </ul>
+            <p class="benefit-tag">Promotes saliva production</p>
+          </div>
+        </div>
+
+        <!-- Antioxidant-Rich Foods -->
+        <div class="category-card">
+          <div class="category-image" style="background-image: url('https://static.tnn.in/thumb/msid-91177917,thumbsize-168268,width-1280,height-720,resizemode-75/91177917.jpg')">
+            <div class="category-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+          </div>
+          <div class="category-content">
+            <h3>Antioxidant-Rich Foods</h3>
+            <p>Antioxidants protect gums and other tissues from bacterial infection and cellular damage.</p>
+            <ul class="food-list">
+              <li><i class="fas fa-check"></i> Beans and legumes</li>
+              <li><i class="fas fa-check"></i> Nuts (especially walnuts)</li>
+              <li><i class="fas fa-check"></i> Apples and grapes</li>
+              <li><i class="fas fa-check"></i> Berries (blueberries, raspberries)</li>
+              <li><i class="fas fa-check"></i> Green tea</li>
+            </ul>
+            <p class="benefit-tag">Fights inflammation and bacteria</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Essential Nutrients -->
+    <section class="section">
+      <h2 class="section-title">Essential Nutrients for Dental Health</h2>
+      <div class="nutrients-container">
+        <div class="nutrient-card">
+          <i class="fas fa-tooth"></i>
+          <div class="nutrient-content">
+            <h4>Calcium</h4>
+            <p>Strengthens the hard outer shell of your tooth (enamel) and supports jaw bone density, preventing tooth loss.</p>
+          </div>
+        </div>
+        <div class="nutrient-card">
+          <i class="fas fa-sun"></i>
+          <div class="nutrient-content">
+            <h4>Vitamin D</h4>
+            <p>Helps your body absorb calcium effectively and reduces inflammation in gums, supporting overall oral health.</p>
+          </div>
+        </div>
+        <div class="nutrient-card">
+          <i class="fas fa-leaf"></i>
+          <div class="nutrient-content">
+            <h4>Vitamin C</h4>
+            <p>Strengthens blood vessels and connective tissue, helping prevent gum disease and promoting healing.</p>
+          </div>
+        </div>
+        <div class="nutrient-card">
+          <i class="fas fa-atom"></i>
+          <div class="nutrient-content">
+            <h4>Phosphorus</h4>
+            <p>Works with calcium to maximize its strengthening benefits for teeth and bones, enhancing enamel durability.</p>
+          </div>
+        </div>
+        <div class="nutrient-card">
+          <i class="fas fa-shield-alt"></i>
+          <div class="nutrient-content">
+            <h4>Antioxidants</h4>
+            <p>Protect gums and other oral tissues from cellular damage and bacterial infection, reducing inflammation.</p>
+          </div>
+        </div>
+        <div class="nutrient-card">
+          <i class="fas fa-water"></i>
+          <div class="nutrient-content">
+            <h4>Water</h4>
+            <p>Rinses away food particles and bacteria, and helps maintain saliva production - your mouth's natural cleaner.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foods to Limit -->
+    <section class="section">
+      <h2 class="section-title">Foods to Limit for Dental Health</h2>
+      <div class="avoid-container">
+        <h3>Foods That Can Harm Your Teeth</h3>
+        <div class="avoid-list">
+          <div class="avoid-item">
+            <i class="fas fa-times-circle"></i>
+            <div>
+              <h4>Sugary Foods & Drinks</h4>
+              <p>Candy, soda, and sweets feed harmful bacteria that produce acid and cause decay, leading to cavities.</p>
+            </div>
+          </div>
+          <div class="avoid-item">
+            <i class="fas fa-times-circle"></i>
+            <div>
+              <h4>Sticky Foods</h4>
+              <p>Dried fruit, caramel, and chewy candy cling to teeth and prolong acid attacks, increasing decay risk.</p>
+            </div>
+          </div>
+          <div class="avoid-item">
+            <i class="fas fa-times-circle"></i>
+            <div>
+              <h4>Starchy Foods</h4>
+              <p>White bread, chips, and crackers can get stuck in teeth and break down into sugar, feeding bacteria.</p>
+            </div>
+          </div>
+          <div class="avoid-item">
+            <i class="fas fa-times-circle"></i>
+            <div>
+              <h4>Carbonated Drinks</h4>
+              <p>Soda and sparkling water are acidic and can erode tooth enamel over time, making teeth sensitive.</p>
+            </div>
+          </div>
+          <div class="avoid-item">
+            <i class="fas fa-times-circle"></i>
+            <div>
+              <h4>Alcohol</h4>
+              <p>Dries out the mouth, reducing saliva that protects against bacteria and neutralizes acids.</p>
+            </div>
+          </div>
+          <div class="avoid-item">
+            <i class="fas fa-times-circle"></i>
+            <div>
+              <h4>Citrus Fruits (excess)</h4>
+              <p>Highly acidic fruits can erode enamel if consumed in large quantities, weakening tooth structure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meal Ideas -->
+    <section class="section">
+      <h2 class="section-title">Tooth-Healthy Meal Ideas</h2>
+      <div class="meal-ideas">
+        <div class="meal-card">
+          <div class="meal-image" style="background-image: url('https://easybreakfastideas101.com/wp-content/uploads/2023-08/GreekYogurtGranola002.jpeg')">
+            <div class="meal-icon">
+              <i class="fas fa-egg"></i>
+            </div>
+          </div>
+          <div class="meal-content">
+            <h4>Breakfast</h4>
+            <p>Greek yogurt with almonds and fresh berries, followed by an apple. The combination provides calcium, protein, and natural cleaning action to start your day right.</p>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-image" style="background-image: url('https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">
+            <div class="meal-icon">
+              <i class="fas fa-apple-alt"></i>
+            </div>
+          </div>
+          <div class="meal-content">
+            <h4>Lunch</h4>
+            <p>Spinach salad with grilled chicken, bell peppers, and a lemon vinaigrette. Includes protein, vitamin C, and leafy greens for calcium to maintain midday energy.</p>
+          </div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-image" style="background-image: url('https://studenteats.co.uk/wp-content/uploads/2020-09/lemon-salmon-sweet-potato-broccoli-recipe-2.jpeg')">
+            <div class="meal-icon">
+              <i class="fas fa-fish"></i>
+            </div>
+          </div>
+          <div class="meal-content">
+            <h4>Dinner</h4>
+            <p>Baked salmon with steamed broccoli and sweet potato. Rich in omega-3s, calcium, and vitamins that support gum health and provide essential nutrients.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Tips -->
+    <section class="daily-tips">
+      <h3>Daily Dental Nutrition Tips</h3>
+      <p>Include crunchy fruits and vegetables in your diet • Choose water as your primary beverage • Limit between-meal snacks • Eat cheese after sugary foods to neutralize acids • Wait 30 minutes after eating before brushing • Include dairy or calcium-fortified alternatives daily • Snack on nuts and seeds instead of sugary treats</p>
+    </section>
+  </div>
+</div>
+
+<style>
+.dental-nutrition-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #424a42;
+  line-height: 1.7;
+  background: linear-gradient(135deg, #f5fff9 0%, #e6fff0 100%);
+  min-height: 100vh;
+}
+
+/* Spacer to separate from site header */
+.page-spacer {
+  height: 2rem;
+}
+
+/* Page header */
+.page-header {
+  text-align: center;
+  margin: 2rem auto 4rem;
+  background: linear-gradient(rgba(19, 146, 59, 0.85), rgba(17, 174, 36, 0.9)), 
+              url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 5rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(19, 146, 59, 0.3);
+  position: relative;
+  overflow: hidden;
+  max-width: 1200px;
+}
+
+.page-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.page-header-content {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.page-header p {
+  font-size: 1.3rem;
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+.header-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+/* Main content */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  margin-bottom: 5rem;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #16942d;
+  font-size: 2.5rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(135deg, #3dc83f, #16942d);
+  border-radius: 3px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  font-size: 1.2rem;
+  color: #627a62;
+  line-height: 1.8;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(19, 146, 59, 0.1);
+  border-left: 4px solid #3dc83f;
+}
+
+/* Food categories with photos */
+.categories-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+}
+
+.category-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f6fff8 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(19, 146, 59, 0.15);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #e1ffe8;
+}
+
+.category-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(19, 146, 59, 0.25);
+}
+
+.category-image {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.category-icon {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(135deg, #3dc83f, #16942d);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 15px rgba(19, 146, 59, 0.4);
+}
+
+.category-content {
+  padding: 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-content h3 {
+  color: #16942d;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  border-bottom: 2px solid #e1ffe8;
+  padding-bottom: 0.8rem;
+}
+
+.category-content p {
+  color: #627a62;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+  line-height: 1.7;
+}
+
+.food-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.food-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e1ffe8;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.food-list li:hover {
+  background: #f6fff8;
+  transform: translateX(5px);
+  border-radius: 8px;
+  padding-left: 10px;
+}
+
+.food-list li:last-child {
+  border-bottom: none;
+}
+
+.food-list i {
+  color: #16942d;
+  margin-right: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.benefit-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #f6fff8, #e1ffe8);
+  color: #16942d;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid #3dc83f;
+}
+
+/* Nutrients section with photos */
+.nutrients-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.nutrient-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f6fff8 100%);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(19, 146, 59, 0.1);
+  display: flex;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+  border: 1px solid #e1ffe8;
+  position: relative;
+  overflow: hidden;
+}
+
+.nutrient-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, #3dc83f, #16942d);
+}
+
+.nutrient-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(19, 146, 59, 0.15);
+}
+
+.nutrient-card i {
+  background: linear-gradient(135deg, #3dc83f, #adc8b2);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+  font-size: 1.3rem;
+}
+
+.nutrient-content h4 {
+  color: #16942d;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+}
+
+.nutrient-content p {
+  color: #627a62;
+  line-height: 1.6;
+}
+
+/* Foods to avoid section */
+.avoid-container {
+  background: linear-gradient(135deg, #ffffff 0%, #f6fff8 100%);
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 10px 30px rgba(19, 146, 59, 0.1);
+  margin-top: 3rem;
+  border: 1px solid #e1ffe8;
+  position: relative;
+  overflow: hidden;
+}
+
+.avoid-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(135deg, #6bffae, #8db592);
+}
+
+.avoid-container h3 {
+  color: #0b9324;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.avoid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.avoid-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background: #cbf8d0;
+  border-radius: 12px;
+  border-left: 4px solid #70ff6b;
+  transition: all 0.3s ease;
+}
+
+.avoid-item:hover {
+  transform: translateX(5px);
+  background: #eafff3;
+}
+
+.avoid-item i {
+  color: #6bff75;
+  margin-right: 1.2rem;
+  margin-top: 0.2rem;
+  font-size: 1.5rem;
+}
+
+.avoid-item h4 {
+  color: #5cc771;
+  margin-bottom: 0.7rem;
+  font-size: 1.2rem;
+}
+
+.avoid-item p {
+  color: #627a62;
+  line-height: 1.6;
+}
+
+/* Meal ideas with photos */
+.meal-ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.meal-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f6fff8 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(19, 146, 59, 0.1);
+  transition: all 0.4s ease;
+  border: 1px solid #e1ffe8;
+}
+
+.meal-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(19, 146, 59, 0.2);
+}
+
+.meal-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.meal-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #16942d;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.meal-content {
+  padding: 2rem;
+  text-align: center;
+}
+
+.meal-content h4 {
+  color: #16942d;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.meal-content p {
+  color: #627a62;
+  line-height: 1.7;
+}
+
+/* Daily tips section */
+.daily-tips {
+  background: linear-gradient(135deg, #3dc83f 0%, #16942d 100%);
+  color: white;
+  padding: 4rem 3rem;
+  border-radius: 20px;
+  text-align: center;
+  margin: 4rem 0;
+  box-shadow: 0 15px 35px rgba(19, 146, 59, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.daily-tips::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(30deg);
+}
+
+.daily-tips h3 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.daily-tips p {
+  font-size: 1.3rem;
+  margin-bottom: 0;
+  position: relative;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .page-header {
+    margin: 1rem auto 3rem;
+    padding: 3rem 1.5rem;
+  }
+  
+  .page-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .categories-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .intro {
+    padding: 2rem 1.5rem;
+  }
+  
+  .page-spacer {
+    height: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    padding: 2rem 1rem;
+    margin: 0.5rem auto 2rem;
+  }
+  
+  .page-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .section-title {
+    font-size: 1.7rem;
+  }
+  
+  .daily-tips {
+    padding: 2.5rem 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .daily-tips h3 {
+    font-size: 1.8rem;
+  }
+  
+  .daily-tips p {
+    font-size: 1.1rem;
+  }
+  
+  .avoid-container {
+    padding: 2rem 1.5rem;
+  }
+  
+  .page-spacer {
+    height: 0.5rem;
+  }
+}
+</style>
+{% endblock %}

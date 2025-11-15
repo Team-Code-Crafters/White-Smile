@@ -1,0 +1,371 @@
+{% extends "Frontend/Header.html" %}
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - White Smile Clinic</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #e9f7ef;
+        }
+
+        .about-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(19, 146, 59, 0.1);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .content h2 {
+            font-size: 32px;
+            color: #16942d;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 16px;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .doctors-section {
+            text-align: center;
+            padding: 0;
+        }
+
+        .doctors-section h2 {
+            font-size: 32px;
+            color: #16942d;
+            margin-bottom: 20px;
+        }
+
+        .doctors-section > p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .doctor-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .doctor-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(19, 146, 59, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(19, 146, 59, 0.15);
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .doctor-card h3 {
+            font-size: 20px;
+            color: #16942d;
+            margin-bottom: 5px;
+        }
+
+        .doctor-card .title {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .more-btn {
+            background-color: #16942d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .more-btn:hover {
+            background-color: #1fa836;
+        }
+
+        .details {
+            display: none;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+            background-color: #f8fdf9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .details.show {
+            display: block;
+        }
+
+        .history {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .history-text {
+            flex: 1;
+        }
+
+        .history-text h3 {
+            color: #16942d;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .history-img {
+            flex: 1;
+        }
+
+        .history-img img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(19, 146, 59, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-card img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .value-card h4 {
+            color: #16942d;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .history {
+                flex-direction: column;
+            }
+
+            .doctor-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-page">
+        <section class="content">
+            <h2>Our Story</h2>
+           <img src="{% static 'Image/pexels-tkirkgoz-14467554.jpg' %}" alt="Our Story" class="story-image">
+
+            <p>Founded in 2010, White Smile Clinic has been dedicated to providing exceptional dental care in a warm, welcoming environment. What started as a small family practice has grown into a leading dental center, serving thousands of patients with a commitment to excellence and innovation.</p>
+            <p>Our journey is rooted in the belief that everyone deserves a healthy, beautiful smile. Over the years, we've expanded our services and team to meet the evolving needs of our community, always prioritizing patient comfort and satisfaction.</p>
+        </section>
+
+        <section class="content">
+            <div class="doctors-section">
+                <h2>Meet Our Doctors</h2>
+                <p>Our experienced dental professionals are here to make your smile brighter and healthier.</p>
+
+                <div class="doctor-cards">
+                    <div class="doctor-card">
+                        <img src="{% static 'Image/pexels-tima-miroshnichenko-5407222.jpg' %}" alt="Dr. Sarah Johnson">
+                        <h3>Dr. Sarah Johnson</h3>
+                        
+                        <button class="more-btn">Learn More</button>
+                        <div class="details">
+                            <p class="title">Chief Dentist | 10+ years experience</p>
+                            <p>Specialized in cosmetic and restorative dentistry with a focus on gentle, patient-centered care. Dr. Johnson leads our team with a passion for creating confident smiles through personalized treatment plans.</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <img src="{% static 'Image/pexels-tima-miroshnichenko-5452268.jpg' %}" alt="Dr. James Thompson">
+                        <h3>Dr. James Thompson</h3>
+                        
+                        <button class="more-btn">Learn More</button>
+                        <div class="details">
+                            <p class="title">Oral Surgeon | 11+ years experience</p>
+                            <p>Expert in oral surgery procedures, including wisdom teeth removal and jaw corrections. Dr. Thompson provides safe and efficient surgical solutions with minimal discomfort.</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <img src="{% static 'Image/pexels-cristian-rojas-8460159.jpg' %}" alt="Dr. Michael Lee">
+                        <h3>Dr. Michael Lee</h3>
+                        
+                        <button class="more-btn">Learn More</button>
+                        <div class="details">
+                            <p class="title">Orthodontist | 8+ years experience</p>
+                            <p>Expert in braces, Invisalign, and teeth alignment treatments that enhance both function and beauty. Dr. Lee is known for his innovative approaches and commitment to comfortable orthodontic experiences.</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <img src="{% static 'Image/pexels-tima-miroshnichenko-8376277.jpg' %}" alt="Dr. Emily Carter">
+                        <h3>Dr. Emily Carter</h3>
+                        
+                        <button class="more-btn">Learn More</button>
+                        <div class="details">
+                            <p class="title">Pediatric Dentist | 6+ years experience</p>
+                            <p>Dedicated to providing fun, gentle, and stress-free dental experiences for children of all ages. Dr. Carter uses creative techniques to make dental visits enjoyable for young patients.</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <img src="{% static 'Image/portrait-smiling-handsome-male-doctor-man.jpg' %}" alt="Dr. Robert Davis">
+                        <h3>Dr. Robert Davis</h3>
+                        
+                        <button class="more-btn">Learn More</button>
+                        <div class="details">
+                            <p class="title">Periodontist | 12+ years experience</p>
+                            <p>Specialist in gum disease treatment and dental implants, committed to preserving natural teeth. Dr. Davis combines surgical precision with a focus on long-term oral health outcomes.</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <img src="{% static 'Image/pexels-shkrabaanthony-5215024.jpg' %}" alt="Dr. Lisa Wong">
+                        <h3>Dr. Lisa Wong</h3>
+                        
+                        <button class="more-btn">Learn More</button>
+                        <div class="details">
+                            <p class="title">Endodontist | 9+ years experience</p>
+                            <p>Expert in root canal therapy and complex tooth-saving procedures with advanced technology. Dr. Wong ensures pain-free treatments and swift recovery for her patients.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="history">
+                <div class="history-text">
+                    <h3>A Legacy of Care</h3>
+                    <p>From our first patient in 2010 to today's state-of-the-art facility, our growth reflects the trust our patients place in us. We've invested in advanced technology and continuous training to ensure every visit exceeds expectations.</p>
+                    <p>Join the White Smile family and experience the difference.</p>
+                </div>
+                <div class="history-img">
+                    <img src="{% static 'Image/Comfortable_Environment.jpg' %}" alt="Clinic History">
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <h2>Our Core Values</h2>
+            <div class="values">
+                <div class="value-card">
+                    <img src="{% static 'Image/Expert_Dentist.jpg' %}" alt="Expertise">
+                    <h4>Expertise</h4>
+                    <p>Highly trained professionals delivering precise and effective treatments.</p>
+                </div>
+                <div class="value-card">
+                    <img src="{% static 'Image/pexels-cedric-fauntleroy-4269693.jpg' %}" alt="Safety">
+                    <h4>Safety</h4>
+                    <p>Adhering to the highest standards of hygiene and patient safety.</p>
+                </div>
+                <div class="value-card">
+                    <img src="{% static 'Image/pexels-karolina-grabowska-5207015.jpg' %}" alt="Compassion">
+                    <h4>Compassion</h4>
+                    <p>Treating every patient with empathy and respect.</p>
+                </div>
+                <!-- <div class="value-card">
+                    <img src="{% static 'Image/pexels-fr3nks-287237.jpg' %}" alt="Innovation">
+                    <h4>Innovation</h4>
+                    <p>Embracing cutting-edge technology for better outcomes.</p>
+                </div> -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.more-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const details = this.nextElementSibling;
+                    if (details.classList.contains('show')) {
+                        details.classList.remove('show');
+                        this.textContent = 'Learn More';
+                    } else {
+                        details.classList.add('show');
+                        this.textContent = 'Less';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

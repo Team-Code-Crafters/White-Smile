@@ -1,0 +1,701 @@
+{% extends "Frontend/Header.html" %}
+{% load static %}
+
+{% block title %}Book Appointment - White Smile Dental Clinic{% endblock %}
+
+{% block content %}
+<style>
+    /* Add your existing appointment form styles here */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .appointment-main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        min-height: calc(100vh - 140px);
+    }
+
+    .appointment-container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(19, 146, 59, 0.2);
+        overflow: hidden;
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        min-height: 650px;
+    }
+
+    .appointment-left {
+        flex: 1;
+        background: linear-gradient(135deg, #3dc83f 0%, #16942d 100%);
+        color: white;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .appointment-left::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23ffffff" opacity="0.1"><path d="M20,20 Q40,5 60,20 T100,20 Q85,40 100,60 T100,100 Q60,85 20,100 T0,100 Q5,60 0,20 T20,20Z"/></svg>');
+        background-size: 200px;
+    }
+
+    .appointment-right {
+        flex: 1.2;
+        padding: 3rem;
+        overflow-y: auto;
+        max-height: 650px;
+    }
+
+    .clinic-logo {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .clinic-logo i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: rgba(255, 255, 255, 0.2);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+    }
+
+    .clinic-logo h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .clinic-logo p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    .features-list {
+        list-style: none;
+        margin-top: 2rem;
+    }
+
+    .features-list li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .features-list i {
+        margin-right: 0.8rem;
+        background: rgba(255, 255, 255, 0.3);
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+    }
+
+    .working-hours {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-top: 2rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .working-hours h3 {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+        padding-bottom: 0.5rem;
+    }
+
+    .hours-list {
+        list-style: none;
+    }
+
+    .hours-list li {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+        color: #16942d;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+        color: #627a62;
+        font-size: 1rem;
+    }
+
+    .appointment-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    label {
+        color: #16942d;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .required::after {
+        content: " *";
+        color: #e74c3c;
+    }
+
+    .input-with-icon {
+        position: relative;
+    }
+
+    .input-with-icon i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #16942d;
+        font-size: 1rem;
+    }
+
+    input, select, textarea {
+        padding: 12px 12px 12px 40px;
+        border: 2px solid #e1ffe8;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f6fff8;
+        width: 100%;
+    }
+
+    .input-with-icon input, 
+    .input-with-icon select, 
+    .input-with-icon textarea {
+        padding-left: 25px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #3dc83f;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(61, 200, 63, 0.1);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+    }
+
+    .section-divider {
+        border: none;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #3dc83f, transparent);
+        margin: 2rem 0;
+    }
+
+    .section-title {
+        color: #16942d;
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e1ffe8;
+    }
+
+    .appointment-time-group {
+        background: #f6fff8;
+        padding: 1.5rem;
+        border-radius: 10px;
+        border: 1px solid #e1ffe8;
+        margin-bottom: 1rem;
+    }
+
+    /* Security Check Styles */
+    .security-check {
+        background: #f6fff8;
+        padding: 1.5rem;
+        border-radius: 10px;
+        border: 1px solid #e1ffe8;
+        margin: 1rem 0;
+    }
+
+    .captcha-box {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1rem 0;
+    }
+
+    .math-problem {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 2px solid #e1ffe8;
+        font-weight: bold;
+        color: #16942d;
+        min-width: 100px;
+        text-align: center;
+    }
+
+    .captcha-input {
+        flex: 1;
+    }
+
+    .robot-check {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .robot-check input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #16942d;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #3dc83f, #16942d);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        box-shadow: 0 5px 15px rgba(19, 146, 59, 0.3);
+        width: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(19, 146, 59, 0.4);
+        background: linear-gradient(135deg, #16942d, #3dc83f);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .emergency-contact {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e1ffe8;
+    }
+
+    .emergency-contact p {
+        color: #627a62;
+        font-size: 0.9rem;
+    }
+
+    .emergency-contact .phone {
+        color: #16942d;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-decoration: none;
+        margin-top: 0.5rem;
+        display: inline-block;
+    }
+
+    .form-note {
+        background: #f6fff8;
+        padding: 1rem;
+        border-radius: 10px;
+        border-left: 4px solid #3dc83f;
+        margin-top: 1rem;
+    }
+
+    .form-note p {
+        color: #627a62;
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    /* Django Form Styling */
+    .errorlist {
+        list-style: none;
+        color: #e74c3c;
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+        background: #ffeaea;
+        padding: 0.5rem;
+        border-radius: 5px;
+        border-left: 3px solid #e74c3c;
+    }
+
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea {
+        border-color: #e74c3c;
+        background: #ffeaea;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .appointment-main {
+            padding: 1rem;
+        }
+        
+        .appointment-container {
+            flex-direction: column;
+            max-width: 500px;
+        }
+
+        .appointment-left {
+            padding: 2rem;
+        }
+
+        .appointment-right {
+            padding: 2rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .appointment-left, .appointment-right {
+            padding: 1.5rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.6rem;
+        }
+
+        .clinic-logo h1 {
+            font-size: 1.5rem;
+        }
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .appointment-container {
+        animation: fadeIn 0.6s ease-out;
+    }
+</style>
+
+
+<div class="appointment-main">
+  <div class="appointment-container">
+    <!-- LEFT INFO -->
+    <div class="appointment-left">
+      <div class="clinic-logo">
+        <i class="fas fa-tooth"></i>
+        <h1>White Smile Dental</h1>
+        <p>Professional Dental Care</p>
+      </div>
+
+      <ul class="features-list">
+        <li><i class="fas fa-check"></i> Expert Dental Professionals</li>
+        <li><i class="fas fa-check"></i> Advanced Technology</li>
+        <li><i class="fas fa-check"></i> Pain-Free Treatments</li>
+        <li><i class="fas fa-check"></i> Flexible Scheduling</li>
+        <li><i class="fas fa-check"></i> Emergency Services</li>
+        <li><i class="fas fa-check"></i> Insurance Support</li>
+      </ul>
+
+      <div class="working-hours">
+        <h3><i class="fas fa-clock"></i> Working Hours</h3>
+        <ul class="hours-list">
+          <li><span>Monday - Friday</span> <span>8:00 AM - 7:00 PM</span></li>
+          <li><span>Saturday</span> <span>9:00 AM - 5:00 PM</span></li>
+          <li><span>Sunday</span> <span>10:00 AM - 3:00 PM</span></li>
+          <li><span>Emergency</span> <span>24/7 Available</span></li>
+        </ul>
+      </div>
+
+      <div class="form-note">
+        <p><i class="fas fa-info-circle"></i> We'll confirm your appointment via email or phone within 24 hours.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="appointment-right">
+      <div class="form-header">
+        <h2>APPOINTMENT FORM</h2>
+        <p>Book your dental appointment with us</p>
+      </div>
+
+      <form method="POST" novalidate class="appointment-form" id="appointmentForm">
+        {% csrf_token %}
+
+        <!-- Name & Email -->
+        <div class="form-row">
+          <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+            <label for="{{ form.name.id_for_label }}" class="required">Name</label>
+            <div class="input-with-icon">
+              <i class="fas fa-user"></i>
+              {{ form.name }}
+            </div>
+            {% for error in form.name.errors %}
+              <ul class="errorlist"><li>{{ error }}</li></ul>
+            {% endfor %}
+          </div>
+
+          <div class="form-group {% if form.email.errors %}has-error{% endif %}">
+            <label for="{{ form.email.id_for_label }}" class="required">Email</label>
+            <div class="input-with-icon">
+              <i class="fas fa-envelope"></i>
+              {{ form.email }}
+            </div>
+            {% for error in form.email.errors %}
+              <ul class="errorlist"><li>{{ error }}</li></ul>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Phone & Service -->
+        <div class="form-row">
+          <div class="form-group {% if form.phone.errors %}has-error{% endif %}">
+            <label for="{{ form.phone.id_for_label }}" class="required">Phone</label>
+            <div class="input-with-icon">
+              <i class="fas fa-phone"></i>
+              {{ form.phone }}
+            </div>
+            {% for error in form.phone.errors %}
+              <ul class="errorlist"><li>{{ error }}</li></ul>
+            {% endfor %}
+          </div>
+
+          <div class="form-group {% if form.service.errors %}has-error{% endif %}">
+            <label for="{{ form.service.id_for_label }}" class="required">Service Required</label>
+            <div class="input-with-icon">
+              <i class="fas fa-tooth"></i>
+              {{ form.service }}
+            </div>
+            {% for error in form.service.errors %}
+              <ul class="errorlist"><li>{{ error }}</li></ul>
+            {% endfor %}
+          </div>
+        </div>
+
+        <hr class="section-divider">
+        <h3 class="section-title">Appointment Time</h3>
+
+        <!-- Date & Time -->
+        <div class="appointment-time-group">
+          <div class="form-row">
+            <div class="form-group {% if form.date.errors %}has-error{% endif %}">
+              <label for="{{ form.date.id_for_label }}" class="required">Preferred Date</label>
+              <div class="input-with-icon">
+                <i class="fas fa-calendar"></i>
+                {{ form.date }}
+              </div>
+              {% for error in form.date.errors %}
+                <ul class="errorlist"><li>{{ error }}</li></ul>
+              {% endfor %}
+            </div>
+
+            <div class="form-group {% if form.time.errors %}has-error{% endif %}">
+              <label for="{{ form.time.id_for_label }}" class="required">Preferred Time</label>
+              <div class="input-with-icon">
+                <i class="fas fa-clock"></i>
+                {{ form.time }}
+              </div>
+              {% for error in form.time.errors %}
+                <ul class="errorlist"><li>{{ error }}</li></ul>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group {% if form.message.errors %}has-error{% endif %}">
+          <label for="{{ form.message.id_for_label }}" class="required">Dental Problem & Message</label>
+          <div class="input-with-icon">
+            <i class="fas fa-comment-medical"></i>
+            {{ form.message }}
+          </div>
+          {% for error in form.message.errors %}
+            <ul class="errorlist"><li>{{ error }}</li></ul>
+          {% endfor %}
+        </div>
+
+       
+<!-- CAPTCHA -->
+<div class="security-check">
+  <div class="robot-check">
+    <input type="checkbox" id="notRobot" name="not_robot" required>
+    <label for="notRobot">I am not a robot</label>
+  </div>
+
+  <label class="required">Security Check</label>
+  <div class="captcha-box" id="captchaBox" style="display: none;">
+    <div class="math-problem" id="mathProblem"></div>
+    <div class="captcha-input">
+      <input type="text" id="captchaAnswer" placeholder="Answer" required>
+    </div>
+    <span id="captchaMessage" style="margin-top:5px; display:block; font-weight:bold;"></span>
+  </div>
+</div>
+
+<script>
+  const notRobotCheck = document.getElementById('notRobot');
+  const captchaBox = document.getElementById('captchaBox');
+  const mathProblem = document.getElementById('mathProblem');
+  const captchaAnswer = document.getElementById('captchaAnswer');
+  const captchaMessage = document.getElementById('captchaMessage');
+
+  let correctAnswer = null;
+
+  // Generate random CAPTCHA math question
+  function generateCaptcha() {
+    const num1 = Math.floor(Math.random() * 9) + 1;
+    const num2 = Math.floor(Math.random() * 9) + 1;
+    const operators = ['+', '-', '*'];
+    const operator = operators[Math.floor(Math.random() * operators.length)];
+
+    let result;
+    if (operator === '+') result = num1 + num2;
+    else if (operator === '-') result = num1 - num2;
+    else result = num1 * num2;
+
+    mathProblem.textContent = `${num1} ${operator} ${num2} = ?`;
+    correctAnswer = result;
+  }
+
+  // Show CAPTCHA when checkbox is checked
+  notRobotCheck.addEventListener('change', () => {
+    if (notRobotCheck.checked) {
+      captchaBox.style.display = 'block';
+      generateCaptcha();
+    } else {
+      captchaBox.style.display = 'none';
+      captchaAnswer.value = '';
+      captchaMessage.textContent = '';
+    }
+  });
+
+  // Optional — verify before form submission
+  document.forms[0].addEventListener('submit', (event) => {
+    if (!notRobotCheck.checked) {
+      alert("Please confirm 'I am not a robot' before submitting.");
+      event.preventDefault();
+      return;
+    }
+
+    const userAnswer = captchaAnswer.value.trim();
+    if (parseInt(userAnswer) !== correctAnswer) {
+      captchaMessage.textContent = "❌ Wrong answer! Try again.";
+      captchaMessage.style.color = "red";
+      generateCaptcha();
+      event.preventDefault();
+    } else {
+      captchaMessage.textContent = "✅ Verified!";
+      captchaMessage.style.color = "green";
+    }
+  });
+</script>
+
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> Send Appointment Request
+        </button>
+      </form>
+
+      <div class="emergency-contact">
+        <p>For dental emergencies</p>
+        <a href="tel:+91-8788234312" class="phone"><i class="fas fa-phone-alt"></i> +91-8788234312</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const dateInput = document.getElementById('id_date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    const maxDate = new Date();
+    maxDate.setMonth(maxDate.getMonth() + 3);
+    const maxStr = maxDate.toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.max = maxStr;
+  }
+
+  function generateMathProblem() {
+    const a = Math.floor(Math.random() * 9) + 1;
+    const b = Math.floor(Math.random() * 9) + 1;
+    const ops = ['+', '-'];
+    const op = ops[Math.floor(Math.random() * ops.length)];
+    const ans = op === '+' ? a + b : a - b;
+    const el = document.getElementById('mathProblem');
+    el.textContent = `${a} ${op} ${b} = ?`;
+    el.dataset.answer = ans;
+  }
+
+  generateMathProblem();
+
+  document.getElementById('appointmentForm').addEventListener('submit', e => {
+    const given = parseInt(document.getElementById('captchaAnswer').value);
+    const correct = parseInt(document.getElementById('mathProblem').dataset.answer);
+    if (given !== correct) {
+      e.preventDefault();
+      alert('Incorrect math answer. Try again.');
+      generateMathProblem();
+    }
+  });
+});
+</script>
+{% endblock %}
+

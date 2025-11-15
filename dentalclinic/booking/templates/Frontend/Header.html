@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}White Smile Dental{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Index.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!--  Header / Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{% url 'index' %}">
+                <img src="{% static 'Image/dental.jpg' %}" alt="Clinic Logo" class="logo-img">
+                <span class="logo-text">White Smile</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li class="dropdown">
+                <a href="#">Services</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{% url 'whiteteeth' %}">Teeth Whitening</a></li>
+                    <li><a href="{% url 'braces' %}">Braces</a></li>
+                    <li><a href="{% url 'dentalimplants' %}">Dental Implants</a></li>
+                    <li><a href="{% url 'rootcanal' %}">Root Canal</a></li>  
+                </ul>
+            </li>
+            <li><a href="{% url 'book_appointment' %}" class="btn">Book Appointment</a></li>
+        </ul>
+    </nav>
+
+    <!--  Page Content -->
+    {% block content %}
+    {% endblock %}
+
+    <!--  Footer -->
+    <footer class="dental-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-tooth"></i>
+                    <h3>White Smile Dental</h3>
+                </div>
+                <p>Your trusted partner in achieving healthy, confident smiles. Visit us for a brighter tomorrow.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 White Smile Dental. All rights reserved.</p>
+        </div>
+    </footer>
+
+    {% block scripts %}
+    {% endblock %}
+</body>
+</html>

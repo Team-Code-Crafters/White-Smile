@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Website</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Index.css' %}">
+
+</head>
+<body>
+
+   <!-- Navigation Bar -->
+<nav class="navbar">
+<div class="logo">
+    <a href="index.html">
+        <img src=" {% static 'Image/dental.jpg' %}" alt="Clinic Logo" class="logo-img">
+        <span class="logo-text">White Smile</span>
+    </a>
+</div>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li class="dropdown">
+    <a href="#">Services</a>
+    <ul class="dropdown-menu">
+      <li><a href="{% url 'whiteteeth' %}">Teeth Whitening</a></li>
+      <li><a href="{% url 'braces' %}">Braces</a></li>
+      <li><a href="{% url 'dentalimplants' %}">Dental Implants</a></li>
+      <li><a href="{% url 'rootcanal' %}">Root Canal</a></li>  
+    </ul>
+</li>
+
+        <li><a href="{% url 'book_appointment' %}" class="btn">Book Appointment</a>
+</li>
+        
+    </ul>
+</nav>
+
+
+<!-- Home Section -->
+<section id="home" class="home-section">
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="background-video">
+    <source src="{% static 'Video/WhatsApp Video 2025-10-05 at 23.15.42_dce5ba94.mp4' %}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="home-container">
+    <div class="home-text">
+      <h1>Welcome to Our Clinic</h1>
+      <p>Your health, our priority. Experience the best dental care with our expert team.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+  <!-- About Us / Why Choose Us Section -->
+<section id="about" class="about-section">
+  <h2>Why Choose White Smile Clinic?</h2>
+  <div class="about-cards">
+    <div class="about-card">
+      <span class="badge">Top Rated</span>
+      <div class="icon-round">
+        <img src="{% static 'Image/Expert_Dentist.jpg' %}" alt="Expert Dentists">
+      </div>
+      <h3>Expert Dentists</h3>
+      <p>Care from board-certified dentists with a passion for excellence and personal connection.</p>
+    </div>
+    <div class="about-card">
+      <span class="badge">High-Tech</span>
+      <div class="icon-round">
+        <img src="{% static 'Image/Advanced_Technology.jpg' %}" alt="Advanced Technology">
+      </div>
+      <h3>Advanced Technology</h3>
+      <p>Latest digital equipment for precise, pain-free, and comfortable treatments every time.</p>
+    </div>
+    <div class="about-card">
+      <span class="badge">5-Star Comfort</span>
+      <div class="icon-round">
+        <img src="{% static 'Image/Comfortable_Environment.jpg' %}" alt="Comfortable Environment">
+      </div>
+      <h3>Comfortable Environment</h3>
+      <p>Spa-inspired interiors, calming music, and friendly support in an ultra-hygienic setting.</p>
+    </div>
+    <div class="about-card">
+      <span class="badge">All-in-One</span>
+      <div class="icon-round">
+        <img src="{% static 'Image/76f9e4ae-e5f7-494b-a02a-c0e0822a5c1e.jpg' %}" alt="Comprehensive Services">
+      </div>
+      <h3>Comprehensive Services</h3>
+      <p>All dental services under one roof for adults and children—from routine to advanced care.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<!-- Our Doctors Section -->
+<section id="services" class="services-carousel-repeat">
+  <h2>Our Dental Services</h2>
+  <div class="carousel-wrapper">
+    <div class="carousel-track">
+      <!-- First set -->
+      <div class="service-card">
+        <img src="{% static 'Image/whiteteeth.png' %}" alt="Teeth Whitening" />
+        <h3>Teeth Whitening</h3>
+        <p>Brighten your smile with professional whitening treatments.</p>
+      </div>
+      <div class="service-card">
+        <img src="{% static 'Image/Braces.png' %}" alt="Braces" />
+        <h3>Braces</h3>
+        <p>Expert orthodontic care with braces and invisible aligners.</p>
+      </div>
+      <div class="service-card">
+        <img src="{% static 'Image/impliment.png' %}" alt="Dental Implants" />
+        <h3>Dental Implants</h3>
+        <p>Restore missing teeth with durable, natural-looking implants.</p>
+      </div>
+      <div class="service-card">
+        <img src="{% static 'Image/Rootcanal.png' %}" alt="Root Canal" />
+        <h3>Root Canal</h3>
+        <p>Save infected teeth with gentle root canal therapy.</p>
+      </div>
+      <!-- Duplicate the same set for infinite loop -->
+      <div class="service-card">
+        <img src="{% static 'Image/whiteteeth.png' %}" alt="Teeth Whitening" />
+        <h3>Teeth Whitening</h3>
+        <p>Brighten your smile with professional whitening treatments.</p>
+      </div>
+      <div class="service-card">
+        <img src="{% static 'Image/Braces.png' %}" alt="Braces" />
+        <h3>Braces</h3>
+        <p>Expert orthodontic care with braces and invisible aligners.</p>
+      </div>
+      <div class="service-card">
+        <img src="{% static 'Image/impliment.png' %}" alt="Dental Implants" />
+        <h3>Dental Implants</h3>
+        <p>Restore missing teeth with durable, natural-looking implants.</p>
+      </div>
+      <div class="service-card">
+        <img src="{% static 'Image/Rootcanal.png' %}" alt="Root Canal" />
+        <h3>Root Canal</h3>
+        <p>Save infected teeth with gentle root canal therapy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="testimonials-section">
+    <h2>Testimonials</h2>
+    <p>What our patients say about us.</p>
+
+    <div class="testimonials-container">
+        <div class="testimonial-card">
+            <p>"Excellent service! The staff were professional and very friendly."</p>
+            <h4>- John D.</h4>
+        </div>
+        <div class="testimonial-card">
+            <p>"My family loves this clinic. Highly recommended for dental care!"</p>
+            <h4>- Sarah P.</h4>
+        </div>
+        <div class="testimonial-card">
+            <p>"Modern clinic with experienced dentists. I feel confident about my smile."</p>
+            <h4>- Michael R.</h4>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section">
+    <h2>Our Blog</h2>
+    <p>Read health tips and latest updates from our dental experts.</p>
+
+    <div class="blog-cards">
+        <div class="blog-card">
+            <img src="{% static 'Image/Dental Hygiene Tips..jpg' %}" alt="Dental Hygiene Tips">
+            <div class="blog-info">
+                <span class="blog-category">Dental Care</span>
+                <h3>5 Tips for Perfect Dental Hygiene</h3>
+                <p>Learn the best practices to maintain healthy teeth and gums every day.</p>
+                <a href="{% url 'tips' %}" class="btn">Read More</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="{% static 'Image/teethwhitening.jpg' %}" alt="Teeth Whitening">
+            <div class="blog-info">
+                <span class="blog-category">Cosmetic Dentistry</span>
+                <h3>How to Safely Whiten Your Teeth</h3>
+                <p>Explore effective and safe methods for teeth whitening at home or in-clinic.</p>
+                <a href="{% url 'cosmetic' %}" class="btn">Read More</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="{% static 'Image/healthyeating.jpg' %}" alt="Healthy Eating">
+            <div class="blog-info">
+                <span class="blog-category">Nutrition</span>
+                <h3>Foods That Promote Healthy Teeth</h3>
+                <p>Discover which foods strengthen your teeth and improve oral health naturally.</p>
+                <a href="{% url 'nutrition' %}" class="btn">Read More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Compact FAQs Section -->
+<!-- FAQs Trigger Button -->
+<div class="faq-trigger-container">
+    <button type="button" class="trigger-faq-btn" id="showFaqsBtn">
+        <i class="fas fa-question-circle"></i> View FAQs
+    </button>
+</div>
+
+<!-- FAQs Section (Hidden Initially) -->
+<section class="faqs-section" id="faqs" style="display: none;">
+    <div class="faqs-header">
+        <h2>Your Guide to a Radiant White Smile</h2>
+        <p>We believe a confident smile starts with feeling informed.</p>
+    </div>
+
+    <div class="faqs-container">
+        <div class="faq-item">
+            <button type="button" class="faq-question">
+                What can I expect on my first visit?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Think of your first visit as a "smile discovery session!" We'll take time to understand your goals and provide a comprehensive exam.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question">
+                Do you accept insurance?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! We work with most major PPO insurance providers and offer flexible payment plans.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question">
+                What whitening options do you provide?
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>We offer in-office "Flash White" treatment and custom Take-Home Whitening Kits.</p>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="close-faqs-btn" id="closeFaqsBtn">
+        <i class="fas fa-times"></i> Close FAQs
+    </button>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const showFaqsBtn = document.getElementById('showFaqsBtn');
+        const closeFaqsBtn = document.getElementById('closeFaqsBtn');
+        const faqsSection = document.getElementById('faqs');
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        // Show FAQs when button clicked
+        showFaqsBtn.addEventListener('click', function(e) {
+            e.preventDefault(); // Prevent any default behavior
+            faqsSection.style.display = 'block';
+            // Smooth scroll to FAQs section
+            faqsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Hide FAQs when close button clicked
+        closeFaqsBtn.addEventListener('click', function(e) {
+            e.preventDefault(); // Prevent any default behavior
+            faqsSection.style.display = 'none';
+        });
+        
+        // Toggle FAQ items
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent any default behavior
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                item.classList.toggle('active');
+            });
+        });
+    });
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<section id="visit" class="clinic-visit-section">
+  <div class="clinic-visit-container">
+
+    <!-- Section Heading -->
+    <div class="clinic-heading">
+      <h2>Visit Our Clinic</h2>
+      <p>We’re always ready to care for your smile. Check our working hours or contact us for emergencies.</p>
+    </div>
+
+    <div class="clinic-content">
+      
+      <!-- Working Hours Box -->
+      <div class="hours-box">
+        <h3><i class="fas fa-clock"></i> Working Hours</h3>
+        <hr>
+        <div class="hours-row"><span>Monday – Friday</span><span>8:00 AM – 7:00 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>9:00 AM – 5:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>10:00 AM – 3:00 PM</span></div>
+        <div class="hours-row highlight-row"><span>Emergency</span><span>24/7 Available</span></div>
+      </div>
+
+      <!-- Emergency Contact & Map -->
+      <div class="emergency-map-box">
+        <div class="emergency-box">
+          <p>For dental emergencies</p>
+          <a href="tel:+1800DENTIST"><i class="fas fa-phone-alt"></i> +91-8788234312-DENTIST</a>
+        </div>
+
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.613894071685!2d76.70556087510023!3d9.88861829275821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0817e2a54c5f2d%3A0xe91aa8b6b7e1c2f7!2sThodupuzha%2C%20Idukki%2C%20Kerala%20685300!5e0!3m2!1sen!2sin!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Footer -->
+<footer class="dental-footer">
+    <div class="footer-container">
+        <div class="footer-about">
+            <div class="footer-logo">
+                <i class="fas fa-tooth"></i>
+                <h3>White Smile Dental</h3>
+            </div>
+            <p>Your trusted partner in achieving healthy, confident smiles. Visit us for a brighter tomorrow.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+        
+        
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 White Smile Dental. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
+
